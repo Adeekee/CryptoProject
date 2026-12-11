@@ -1,0 +1,27 @@
+# Render Blueprint: Render прочитает этот файл и сам создаст веб-сервис.
+# Секреты (sync: false) Render спросит при создании — их вводите вы, в репозиторий они не попадают.
+services:
+  - type: web
+    name: cryptolab
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt -r requirements-prod.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips="*"
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: APP_ENV
+        value: production
+      - key: SERVER_KEY            # Render сам сгенерирует длинный случайный ключ
+        generateValue: true
+      - key: MAIL_FROM_NAME
+        value: CryptoLab
+      - key: OWNER_EMAIL           # ваша почта — её владелец получит права владельца сайта
+        sync: false
+      - key: DATABASE_URL          # строка подключения из Neon (postgresql://...)
+        sync: false
+      - key: BREVO_API_KEY         # API-ключ Brevo (xkeysib-...)
+        sync: false
+      - key: MAIL_FROM             # адрес отправителя, подтверждённый в Brevo
+        sync: false

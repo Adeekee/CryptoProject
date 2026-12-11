@@ -1,0 +1,10 @@
+{
+  "filename": "prikaz_17.txt",
+  "sha256": "9dfb52f9fc2ce829911d0cfa5bf41852519a8bf4bd97b2ec90fac94095f89498",
+  "file_size": 158,
+  "algorithm": "Ed25519",
+  "signature_b64": "r9SNjK5oPYLgP3wB6VqKLlSV4G3TN2ASG9DIowxFSgVGoNDxPuxhq8n0d7UJ4866nmh59rILVLySOtLyvudZCw==",
+  "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAxNbc5+tPFNtrw71JJoPOo/Xy2ZXsKIACORzRRY1bLuY=\n-----END PUBLIC KEY-----\n",
+  "fingerprint": "9b078b2bc4ee08e964c20cb29ef9efae9dba4ca5289412fc495e0ca3ddca5e6a",
+  "signed_at": "2026-12-10T19:59:38.281271+00:00"
+}

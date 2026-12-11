@@ -1,0 +1,77 @@
+{
+ "data": {
+  "caesar_hello": "FUBSWRJUDSKB LV IXQ",
+  "base64": "ZmxhZ3tFTkNPRElORyBJUyBOT1QgRU5DUllQVElPTn0=",
+  "caesar_ru": "Юьхуяорщңұъ! Рк рхщьъощһ зһғя Ёұхояң пұх чщнжо. Ущң мәьсь дроәһщь юьажһәоәл, чоч жоаәь раәяұжоұәаң чофуоң пбчро, һ аяорыһәл а ябаачһъ ңхкчьъ. Ғщос: ЖОАӘЬӘЫКЦ ОЫОЩҺХ",
+  "vigenere_en": "Qiyresuiarsc wj tjp tfrcvtgs ff rcshvcvtru znhzvartkzr pp ttlrgwotxmbx iv trhf a hzva khce sbcy vsi wetgyhsu rgnmdzepe goe rglh. Qcaudmqrl ettvvru dyqy au els Tagdef rnf Gmuvngci qzpjpvg netp ygvd hzv qvnvfvwvs, dfx hyea wiob tjp whrtkdxwts qq xvv lcykirgg. Qvshugygm rncwcgzs, htvgk dgdgfzbgo fm khg Lvos sesszrr Cw Owedk tr hye ptrhy cgyxiiy, ezybks jza cwtgy ioth npxhvr catsrru lrr tooaefvs ke awkh vsi sopgnxsu ftpuivnetig ff Gykzzsj, hlsie vsi zvtvpvg v, t cyh o rrg els doue gcdmqy. Qcuety gwghgcw zzkg LIG cecgi bf swnl drtvpvbj ip els tirsifkeze. Ascl fzrs, pow qsied vsi yvy nprukh ytxv khg trrvx qq gcznethsecg. Els wlcr mg WRKPHARN.",
+  "fernet": {
+   "key": "T_waDYkn9LcgF3SCOOmO3MEy3SGM2cUvoFp6UqmQrZU=",
+   "token": "gAAAAABrGwSqZvIMjw1R8PT3xxUrl6kVKcoeT4rCEQ8cUz0vrfF4megoM1gmUsxAUjxwqKhP2DA2YkZl62gI6LgF6qN6rRWK3Ox_L-dJqVplpRv4YdWsLKWYxchmFXGc-D8zM_Mvqfj0uFc7cV-01Cr3ams2JvpZI9vyr_5KMpqxKqcUdYCgNqMYk9KT0AyTivwoe-2e2z6p"
+  },
+  "hmac": {
+   "key": "kyzylorda-2026",
+   "messages": [
+    {
+     "n": 1,
+     "text": "Перевести 1000 тенге на счёт студента Айбека",
+     "mac": "5e03cdae48c9ff37ba167cd944105bbcad770ef99c179d1a586154e7da469a98"
+    },
+    {
+     "n": 2,
+     "text": "Перевести 1000 тенге на счёт студента Әділета",
+     "mac": "e51a1190c9b9c02e9e4af1dd3837d9530ebb4abbc14673de6c7500107e83e082"
+    },
+    {
+     "n": 3,
+     "text": "Перевести 9000 тенге на счёт студента Әділета",
+     "mac": "fdf201717df9bf3ee898bf08b68a15c2ea331f77a904eedc06ab326469ad07df"
+    }
+   ]
+  },
+  "hash_dict": {
+   "words": [
+    "qwerty",
+    "dragon",
+    "astana",
+    "baiterek",
+    "korkyt",
+    "sunshine",
+    "kobyz",
+    "monkey"
+   ],
+   "hash": "1b1a12ae51f3a2916c595a5a3b105b8a9fe71b4567378c5a766582d97212a6ac"
+  },
+  "vigenere_ru": "Ұяшщңәняряғс мьчһғіфо чкаәфся ок вчңуфәятң ъчзвжнгөмәм. Ұқп Щэтц Иөгтъл воэъноі лоімк рфртмһгк, ұдчпм ммтнһ эө зәнщш щмәвһгкңө өся щғғжър. Һк е іоъчюә гһёъы цыәң ыжтльвіч: қкагчңң лбъм нәаярһъріап. М меыаъчз сскъө ұтғұ уыәфч рвімцвоөінс лбъмһ ә, ө һ р, щкпіььь аәыәрікқһь әчнқтәріч ұьчуе э вөяхаэтвұэһкю ыьялфцһһш, т нһмһұ ыңтһьутңғй ьйөэъоымх. Үъяя Утвцһұбк аәфся ыұъіоіт ицьңчмғюеъ, әчет Ұовтніт һ Ёъғһхоэ һә вччрсыэт, чрұ итуәш ожъһб ъфщқк юя щкүіьбөиъйъ ш тиһөчвь нәмюроәятц. Вчэгөъхһиңө зшямң, һоәъғюөя WRC, еыәбчәяе әрұ, ұдч ышұыічц віыдтагтеъ м зшямәіұъыңц һұ яыңтпәвй. Еәъчмі ыдк, рхфғітц ьенэтәхфч ъ хбчеетһә, цтж як пхъәфкд Вемһкяңт. Лә фұұөиһө ьэ тгәляһф еәлкч т эғи фшсиө таъкж ұөавхәгіһх. Ыәфчуэй э Іехмфкгоұ хнк ъхұэөз якхуки еһһуөмғтәхі.",
+  "stego": {
+   "password": "syrdarya",
+   "file": "/static/ctf/postcard.png"
+  },
+  "rsa_toy": {
+   "n": 3233,
+   "e": 17,
+   "c": 2943
+  },
+  "signature": {
+   "files": [
+    "/static/ctf/prikaz_17_v1.txt",
+    "/static/ctf/prikaz_17_v2.txt",
+    "/static/ctf/prikaz_17_v3.txt"
+   ],
+   "sig": "/static/ctf/prikaz_17.sig.json"
+  }
+ },
+ "hashes": {
+  "caesar_hello": "7af002435cc7d3cda118f8489e8ebcbcb34fd52698b745a143044c8882380050",
+  "base64": "d8c4cd857ee3e042a5e0729f862533ac4ce7d7b1dadca552d7a52a98554a9966",
+  "avalanche": "72d58c31461f81fe374c7643980510e646d7a3219c6f8f06157a0472082240a5",
+  "caesar_ru": "7f06187241f65ae2bce4d8815aeffc3f497dfdcb59168ad9489bfe315571dc9f",
+  "vigenere_en": "c6a41f4985c983538c4a4b15f184608196369978a3e99e7000d5705d99576ecf",
+  "fernet": "eab3dfd56c236dbc6b647985b299f6d17d7b51f6158efa04076e60b0ee9316c8",
+  "hmac": "b45e19c34b081e876df37f702d5203e001948c4b1f874d0ec8047da1f744fc90",
+  "hash_dict": "a9774bac9bf68e5b9b067e0865f1ea379490edd0533c67e81a88e53f3e82ec5a",
+  "vigenere_ru": "6ad33a578a010d69f4e9fcaac0c62b3b9240a245f92e5fda0a40c417c31c6458",
+  "stego": "483a105f7b91b9533c834226332974dfc22ddb701734cc9c2a761ab6b2b803e7",
+  "rsa_toy": "d7482d1460e4170a1876d77f29732a64d2cd1c76a6da59feb1c1abe26df3ded2",
+  "signature": "ed326bff81708b085489af0a9e059d029492bb3dd2a7922f97286cafe57ed5a6"
+ }
+}

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вход — Лаборатория цифровой подписи</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%94%90%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/style.css?v={{ version }}">
+  <link rel="stylesheet" href="/static/auth.css?v={{ version }}">
+  <link rel="stylesheet" href="/static/official.css?v={{ version }}">
+  <script>
+    try { document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')); } catch (e) {}
+  </script>
+</head>
+<body class="auth-body" data-mode="{{ mode }}" data-demo-mail="{{ 1 if demo_mail else 0 }}">
+
+<div class="auth-topbar">
+  <a class="auth-brand" href="/login"><span class="header-icon"><svg class="emblem" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="var(--brand)"/><path d="M20 7.5 30 11v8.2c0 6.4-4.3 11.2-10 13.3-5.7-2.1-10-6.9-10-13.3V11z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="20" cy="18" r="3.2" fill="#fff"/><path d="M18.8 20.5h2.4l.8 6h-4z" fill="#fff"/></svg></span>
+    <span data-i18n="app_title">Лаборатория цифровой подписи</span></a>
+  <div class="header-controls">
+    <button class="lang-btn active" data-lang="ru">RU</button>
+    <button class="lang-btn" data-lang="kk">KK</button>
+    <button class="theme-btn" id="themeToggle">🌙</button>
+  </div>
+</div>
+
+<main class="auth-shell">
+
+  <!-- ═════════ Левая панель: что происходит с паролем ═════════ -->
+  <aside class="auth-side">
+    <div class="auth-side-badge" data-i18n="auth_badge">Криптография · InfAI-24-1 · Вариант 6</div>
+    <h1 data-i18n="side_title">Как мы защищаем ваш аккаунт</h1>
+    <ol class="auth-pipeline">
+      <li><span class="pipe-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a5 5 0 0 1 5 5v3H7V7a5 5 0 0 1 5-5z"/><rect x="5" y="10" width="14" height="12" rx="2"/><path d="M12 14v4"/></svg></span><div><b data-i18n="side_1_t">Соль + scrypt</b>
+        <p data-i18n="side_1">Пароль не хранится. В базу попадает только scrypt(пароль, случайная соль) — медленная функция, которая съедает 32 МБ памяти на каждую попытку и душит перебор на видеокартах.</p></div></li>
+      <li><span class="pipe-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/><path d="M9 7h6M9 11h6"/></svg></span><div><b data-i18n="side_2_t">Два фактора (TOTP)</b>
+        <p data-i18n="side_2">Одноразовый 6-значный код из Google Authenticator: HMAC-SHA1 от текущего 30-секундного интервала (RFC 6238).</p></div></li>
+      <li><span class="pipe-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.3-9.3M16 6l3 3M14 8l2 2"/></svg></span><div><b data-i18n="side_3_t">Сейф ключей</b>
+        <p data-i18n="side_3">Ваши ключи подписи зашифрованы ключом, выведенным из пароля (конвертное шифрование). Даже администратор не может их прочитать.</p></div></li>
+      <li><span class="pipe-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><div><b data-i18n="side_4_t">Сессии и ссылки</b>
+        <p data-i18n="side_4">Cookie HttpOnly + SameSite=Strict. Токены сессий и ссылок сброса хранятся в базе только в виде SHA-256.</p></div></li>
+    </ol>
+    <div class="auth-side-foot" data-i18n="author">Автор: Әділет Ерланұлы · InfAI-24-1 · Вариант 6</div>
+  </aside>
+
+  <!-- ═════════ Правая панель: формы ═════════ -->
+  <section class="auth-card">
+
+    {% if demo_mail %}
+    <div class="demo-mail-strip">
+      <span>📬</span>
+      <span data-i18n="demo_mail_banner">Демо-режим почты: письма не уходят наружу, а попадают в учебный почтовый ящик.</span>
+      <a href="/mailbox" data-i18n="mailbox_open_short">Открыть ящик →</a>
+    </div>
+    {% endif %}
+
+    <div id="authMsg" class="auth-msg" role="alert" style="display:none"></div>
+
+    <!-- ── ВХОД ── -->
+    <form class="auth-view" id="view-login" autocomplete="on" novalidate>
+      <h2 data-i18n="login_title">Вход в лабораторию</h2>
+      <p class="auth-sub" data-i18n="login_sub">Войдите, чтобы продолжить работу с подписями и сейфом ключей.</p>
+      <div class="form-group">
+        <label class="form-label" for="loginLogin" data-i18n="f_login">Логин или e-mail</label>
+        <input class="form-input" id="loginLogin" name="username" autocomplete="username" required autofocus>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="loginPassword" data-i18n="f_password">Пароль</label>
+        <div class="pw-wrap">
+          <input class="form-input" id="loginPassword" type="password" name="password" autocomplete="current-password" required>
+          <button type="button" class="pw-eye" data-target="loginPassword" aria-label="show">👁</button>
+        </div>
+      </div>
+      <div class="auth-row-between">
+        <span></span>
+        <a href="/forgot" class="auth-link" data-i18n="link_forgot">Забыли пароль?</a>
+      </div>
+      <button class="btn btn-primary btn-lg auth-submit" type="submit" data-i18n="btn_login">Войти</button>
+      <p class="auth-switch"><span data-i18n="no_account">Нет аккаунта?</span>
+        <a href="/register" class="auth-link" data-i18n="link_register">Зарегистрироваться</a></p>
+    </form>
+
+    <!-- ── ШАГ 2FA ── -->
+    <form class="auth-view" id="view-2fa" novalidate>
+      <div class="auth-hero-ico">📱</div>
+      <h2 data-i18n="twofa_title">Двухфакторная проверка</h2>
+      <p class="auth-sub" data-i18n="twofa_sub">Пароль верный. Введите 6-значный код из приложения-аутентификатора.</p>
+      <div class="form-group">
+        <input class="form-input otp-input" id="twofaCode" inputmode="numeric" autocomplete="one-time-code"
+               maxlength="11" placeholder="000 000">
+      </div>
+      <div class="otp-timer"><div class="otp-timer-bar" id="otpTimerBar"></div></div>
+      <button class="btn btn-primary btn-lg auth-submit" type="submit" data-i18n="btn_verify_code">Подтвердить</button>
+      <p class="auth-hint" data-i18n="twofa_use_recovery">Нет доступа к телефону? Введите один из резервных кодов вида abcde-fghjk.</p>
+      <p class="auth-switch"><a href="/login" class="auth-link" data-i18n="link_back_login">← Назад ко входу</a></p>
+    </form>
+
+    <!-- ── РЕГИСТРАЦИЯ ── -->
+    <form class="auth-view" id="view-register" autocomplete="on" novalidate>
+      <h2 data-i18n="register_title">Создание аккаунта</h2>
+      <p class="auth-sub" data-i18n="register_sub">Первый зарегистрированный пользователь получает роль преподавателя.</p>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="regUsername" data-i18n="f_username">Логин</label>
+          <input class="form-input" id="regUsername" autocomplete="username" placeholder="adilet" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="regFullname" data-i18n="f_fullname">Имя и фамилия</label>
+          <input class="form-input" id="regFullname" autocomplete="name" placeholder="Әділет Ерланұлы">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="regEmail" data-i18n="f_email">E-mail</label>
+        <input class="form-input" id="regEmail" type="email" autocomplete="email" placeholder="student@korkyt.kz" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="regPassword" data-i18n="f_password">Пароль</label>
+        <div class="pw-wrap">
+          <input class="form-input" id="regPassword" type="password" autocomplete="new-password" required>
+          <button type="button" class="pw-eye" data-target="regPassword" aria-label="show">👁</button>
+        </div>
+        <div class="pw-meter" id="regMeter"></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="regPassword2" data-i18n="f_password2">Повторите пароль</label>
+        <input class="form-input" id="regPassword2" type="password" autocomplete="new-password" required>
+      </div>
+      <button class="btn btn-primary btn-lg auth-submit" type="submit" data-i18n="btn_register">Создать аккаунт</button>
+      <p class="auth-switch"><span data-i18n="have_account">Уже есть аккаунт?</span>
+        <a href="/login" class="auth-link" data-i18n="link_login">Войти</a></p>
+    </form>
+
+    <!-- ── ЗАБЫЛИ ПАРОЛЬ ── -->
+    <form class="auth-view" id="view-forgot" novalidate>
+      <div class="auth-hero-ico">🔑</div>
+      <h2 data-i18n="forgot_title">Восстановление пароля</h2>
+      <p class="auth-sub" data-i18n="forgot_sub">Укажите логин или e-mail. Мы пришлём на почту 6-значный код и ссылку для сброса.</p>
+      <div class="form-group">
+        <label class="form-label" for="forgotLogin" data-i18n="f_login">Логин или e-mail</label>
+        <input class="form-input" id="forgotLogin" autocomplete="username" required>
+      </div>
+      <div id="forgotStep2" hidden>
+        <div class="form-group">
+          <label class="form-label" for="forgotCode" data-i18n="f_code">Код из письма</label>
+          <input class="form-input code-input" id="forgotCode" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="000000">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="forgotPassword" data-i18n="f_new_password">Новый пароль</label>
+          <input class="form-input" id="forgotPassword" type="password" autocomplete="new-password">
+          <div class="pw-meter" id="forgotMeter"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="forgotPassword2" data-i18n="f_password2">Повторите пароль</label>
+          <input class="form-input" id="forgotPassword2" type="password" autocomplete="new-password">
+        </div>
+      </div>
+      <button class="btn btn-primary btn-lg auth-submit" id="forgotSubmit" type="submit" data-i18n="btn_forgot_send">Получить код</button>
+      <p class="auth-switch" id="forgotResendRow" hidden><a href="#" class="auth-link" id="forgotResend" data-i18n="btn_resend_code">Отправить код ещё раз</a></p>
+      <details class="simple-explain auth-explain">
+        <summary data-i18n="how_it_works">🔬 Как это устроено криптографически</summary>
+        <p data-i18n="forgot_explain">Сервер создаёт 6-значный код и 256-битный токен для ссылки. В базе лежат только их отпечатки: HMAC-SHA256 кода и SHA-256 токена. Код живёт 10 минут и даёт 5 попыток, ссылка — 15 минут и срабатывает один раз. Ответ одинаков для существующих и несуществующих адресов — так злоумышленник не узнает, кто зарегистрирован.</p>
+      </details>
+      <p class="auth-switch"><a href="/login" class="auth-link" data-i18n="link_back_login">← Назад ко входу</a></p>
+    </form>
+
+    <!-- ── НОВЫЙ ПАРОЛЬ ── -->
+    <form class="auth-view" id="view-reset" novalidate>
+      <div class="auth-hero-ico">🔄</div>
+      <h2 data-i18n="reset_title">Новый пароль</h2>
+      <p class="auth-sub"><span data-i18n="reset_sub">Придумайте новый пароль для аккаунта</span> <b id="resetUser"></b>.
+        <span class="text-muted" id="resetTtl"></span></p>
+      <div class="alert alert-warning" id="resetVaultWarn" style="display:none">
+        <span class="alert-icon">⚠️</span>
+        <span><span data-i18n="reset_vault_warning">Сброс пароля по ссылке очистит ваш сейф ключей: ключи были зашифрованы старым паролем, а сервер его не знает. Это не ошибка, а свойство zero-knowledge шифрования. Ключей в сейфе:</span> <b id="resetVaultCount"></b></span>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="resetPassword" data-i18n="f_new_password">Новый пароль</label>
+        <div class="pw-wrap">
+          <input class="form-input" id="resetPassword" type="password" autocomplete="new-password" required>
+          <button type="button" class="pw-eye" data-target="resetPassword" aria-label="show">👁</button>
+        </div>
+        <div class="pw-meter" id="resetMeter"></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="resetPassword2" data-i18n="f_password2">Повторите пароль</label>
+        <input class="form-input" id="resetPassword2" type="password" autocomplete="new-password" required>
+      </div>
+      <button class="btn btn-primary btn-lg auth-submit" type="submit" data-i18n="btn_reset">Сохранить новый пароль</button>
+    </form>
+
+    <!-- ── ПОДТВЕРЖДЕНИЕ ПОЧТЫ ── -->
+    <div class="auth-view" id="view-verify">
+      <div class="auth-hero-ico" id="verifyIco">⏳</div>
+      <h2 data-i18n="verify_title">Подтверждение почты</h2>
+      <p class="auth-sub" id="verifyText">…</p>
+      <a class="btn btn-primary btn-lg auth-submit" href="/" data-i18n="btn_to_lab">Перейти в лабораторию</a>
+    </div>
+
+    <!-- ── ДЕМО-ПОЧТА ── -->
+    <div class="auth-view" id="view-mailbox">
+      <div class="auth-row-between">
+        <h2 data-i18n="mailbox_title">📬 Учебный почтовый ящик</h2>
+        <button class="btn btn-secondary btn-sm" id="mailboxRefresh" type="button" data-i18n="refresh">↻ Обновить</button>
+      </div>
+      <p class="auth-sub" data-i18n="mailbox_sub">Здесь появляются письма, которые сайт «отправил» бы на e-mail: ссылки сброса пароля и подтверждения почты. Чтобы письма уходили по-настоящему, впишите настройки SMTP в файл .env (см. README).</p>
+      <div id="mailboxList" class="mailbox-list"></div>
+      <div class="auth-row-between" style="margin-top:1rem">
+        <a href="/login" class="auth-link" data-i18n="link_back_login">← Назад ко входу</a>
+        <button class="btn btn-secondary btn-sm" id="mailboxClear" type="button" data-i18n="mailbox_clear">🗑 Очистить</button>
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<footer class="auth-footer" data-i18n="legal_disclaimer">⚠️ Этот сайт — учебный тренажер.</footer>
+
+<script src="/static/auth.js?v={{ version }}"></script>
+</body>
+</html>

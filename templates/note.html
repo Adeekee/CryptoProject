@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Секретная записка — Лаборатория цифровой подписи</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%94%A5%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/style.css?v={{ version }}">
+  <link rel="stylesheet" href="/static/auth.css?v={{ version }}">
+  <link rel="stylesheet" href="/static/official.css?v={{ version }}">
+  <link rel="stylesheet" href="/static/features.css?v={{ version }}">
+  <script>
+    try { document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')); } catch (e) {}
+  </script>
+</head>
+<body class="auth-body">
+<div class="auth-topbar">
+  <a class="auth-brand" href="/"><span class="header-icon"><svg class="emblem" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="var(--brand)"/><path d="M20 7.5 30 11v8.2c0 6.4-4.3 11.2-10 13.3-5.7-2.1-10-6.9-10-13.3V11z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="20" cy="18" r="3.2" fill="#fff"/><path d="M18.8 20.5h2.4l.8 6h-4z" fill="#fff"/></svg></span><span>Лаборатория цифровой подписи</span></a>
+</div>
+<main class="auth-shell" style="grid-template-columns:1fr;max-width:640px">
+  <section class="auth-card">
+    <div class="auth-hero-ico" id="noteIco">🔥</div>
+    <h2 id="noteTitle">Секретная записка</h2>
+    <p class="auth-sub" id="noteSub">Проверяем ссылку…</p>
+    <div id="notePwd" style="display:none" class="form-group">
+      <label class="form-label" for="notePassword">Пароль записки / Жазба құпиясөзі</label>
+      <input class="form-input" id="notePassword" type="password">
+    </div>
+    <button class="btn btn-primary btn-lg auth-submit" id="noteOpen" style="display:none">🔓 Открыть и уничтожить / Ашу және жою</button>
+    <div id="noteBody"></div>
+    <details class="simple-explain auth-explain">
+      <summary>🔬 Как это устроено</summary>
+      <p>Текст зашифрован AES-256-GCM в браузере отправителя. Ключ находится в адресе после символа <b>#</b> — браузер не отправляет эту часть на сервер, поэтому сервер хранит только шифротекст и не может его прочитать. Сразу после открытия шифротекст стирается из базы данных.</p>
+    </details>
+  </section>
+</main>
+<script src="/static/note.js?v={{ version }}"></script>
+</body>
+</html>
