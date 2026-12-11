@@ -59,9 +59,19 @@ if config.is_production():
         print("[CryptoLab] ВНИМАНИЕ: почта не настроена (BREVO_API_KEY) — письма с кодами никуда не уйдут")
     if not database.is_postgres():
         print("[CryptoLab] ВНИМАНИЕ: DATABASE_URL не задан — SQLite на хостинге стирается при каждом перезапуске")
+def _ensure_owner_in_dev() -> None:
+    """Старая база (до ролей): на ноутбуке без OWNER_EMAIL первый администратор становится владельцем."""
+    if config.owner_email() or database.query_one("SELECT id FROM users WHERE role='owner'"):
+        return
+    first = database.query_one("SELECT id FROM users WHERE role='admin' ORDER BY id LIMIT 1")
+    if first:
+        database.execute("UPDATE users SET role='owner' WHERE id=?", (first["id"],))
+
+
 app.include_router(auth.router)
 app.include_router(features.router)
 database.init_db()
+_ensure_owner_in_dev()
 
 
 # ── Доступ только после входа ───────────────────────────────────────
