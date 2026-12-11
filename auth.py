@@ -388,7 +388,7 @@ def api_register(body: RegisterIn, request: Request, response: Response):
     # Роль владельца: на хостинге — только по OWNER_EMAIL и только после подтверждения почты.
     # На ноутбуке (OWNER_EMAIL не задан) владельцем для удобства становится первый пользователь.
     is_first = db.query_one("SELECT COUNT(*) AS n FROM users")["n"] == 0
-    role = "owner" if (is_first and not config.owner_email()) else "student"
+    role = "owner" if (is_first and not config.owner_email() and not config.is_production()) else "student"
     t = db.now()
     uid = db.execute(
         "INSERT INTO users(username, email, full_name, password_hash, role, vault_kek_salt, vault_wrapped_dek, "
@@ -497,11 +497,36 @@ def api_logout(request: Request, response: Response):
     return {"ok": True}
 
 
+def can_claim_owner() -> bool:
+    """Код владельца работает, только пока владельца на сайте нет."""
+    return bool(config.owner_setup_code()) and not db.query_one("SELECT id FROM users WHERE role='owner'")
+
+
+class ClaimIn(BaseModel):
+    code: str
+
+
+@router.post("/api/auth/claim_owner")
+def api_claim_owner(body: ClaimIn, request: Request):
+    """Стать владельцем по коду OWNER_SETUP_CODE из настроек хостинга (один раз, сравнение за постоянное время)."""
+    rate_limit(request, "claim_owner", 5, 900)
+    u = require_user(request)
+    expected = config.owner_setup_code()
+    if not can_claim_owner() or not hmac.compare_digest(body.code.strip().encode(), expected.encode()):
+        log_event(u["id"], "owner_claim_fail", request)
+        raise HTTPException(403, "err_owner_code")
+    db.execute("UPDATE users SET role='owner' WHERE id=?", (u["id"],))
+    log_event(u["id"], "role_changed", request, f"{u['role']} → owner (код владельца)")
+    return {"ok": True, "role": "owner"}
+
+
 @router.get("/api/auth/me")
 def api_me(request: Request):
     u = require_user(request)
     out = public_user(u)
     out["vault_unlocked"] = u["_token_hash"] in DEK_CACHE
+    out["mail_enabled"] = config.mail_enabled()
+    out["can_claim_owner"] = can_claim_owner()
     out["recovery_left"] = db.query_one(
         "SELECT COUNT(*) AS n FROM recovery_codes WHERE user_id=? AND used_at IS NULL", (u["id"],))["n"]
     return out
@@ -518,6 +543,8 @@ def api_forgot(body: ForgotIn, request: Request):
     по нему нельзя узнать, зарегистрирован ли адрес.
     """
     rate_limit(request, "forgot", 5, 900)
+    if not config.mail_enabled():
+        raise HTTPException(503, "err_mail_off")
     login = body.login.strip()
     user = db.query_one("SELECT * FROM users WHERE lower(username)=lower(?) OR email=?", (login, login.lower()))
     mode = config.mail_provider()

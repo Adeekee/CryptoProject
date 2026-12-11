@@ -21,7 +21,7 @@ PW2 = "NovyiParol!2027x"
 def client(tmp_path, monkeypatch):
     monkeypatch.setenv("LAB_DATA_DIR", str(tmp_path))
     for var in ("SMTP_HOST", "SMTP_USER", "BREVO_API_KEY", "RESEND_API_KEY", "MAIL_PROVIDER", "APP_ENV",
-                "OWNER_EMAIL", "RATE_LIMITS", "SERVER_KEY", "PUBLIC_URL"):
+                "OWNER_EMAIL", "OWNER_SETUP_CODE", "RATE_LIMITS", "SERVER_KEY", "PUBLIC_URL"):
         monkeypatch.delenv(var, raising=False)
     import auth
     auth._RATE.clear()
@@ -357,3 +357,20 @@ def test_production_hides_demo_mailbox(client, monkeypatch):
     r = client.get("/healthz")
     assert r.status_code == 200 and r.json()["env"] == "production"
     assert "Strict-Transport-Security" in r.headers
+
+
+def test_production_without_mail_owner_code(client, monkeypatch):
+    monkeypatch.setenv("APP_ENV", "production")
+    monkeypatch.setenv("OWNER_SETUP_CODE", "s3cret-owner-code")
+    client = TestClient(client.app, base_url="https://testserver")   # cookie Secure → нужен HTTPS
+    d = register(client)
+    assert d["user"]["role"] == "student", "в боевом режиме первый пользователь не владелец"
+    me = client.get("/api/auth/me").json()
+    assert me["can_claim_owner"] and not me["mail_enabled"]
+    assert client.post("/api/auth/forgot", json={"login": "adilet"}).status_code == 503
+    assert client.post("/api/auth/claim_owner", json={"code": "wrong"}).status_code == 403
+    assert client.post("/api/auth/claim_owner", json={"code": "s3cret-owner-code"}).status_code == 200
+    assert client.get("/api/admin/users").status_code == 200
+    c2 = TestClient(client.app, base_url="https://testserver")
+    register(c2, "other", "o@example.kz")
+    assert c2.post("/api/auth/claim_owner", json={"code": "s3cret-owner-code"}).status_code == 403, "код одноразовый"

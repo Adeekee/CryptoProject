@@ -73,6 +73,8 @@ async function resendVerification(btn) {
 async function loadAccount() {
   ME = await jsonApi('/api/auth/me');
   renderProfile(); renderScore(); renderTwofa();
+  const claim = document.getElementById('claimOwnerCard');
+  if (claim) claim.style.display = ME.can_claim_owner ? 'block' : 'none';
   loadVault(); loadSessions(); loadEvents(); loadHistory(); loadDbView();
 }
 
@@ -462,6 +464,14 @@ async function adminActivity(id, name) {
     d.activity.map(a => `<tr><td>${fmtTs(a.ts)}</td><td>${tt('op_' + a.operation, a.operation)}</td><td class="mono">${escH(a.detail || '')}</td><td>${escH(a.status || '')}</td></tr>`).join('')
     : `<tr><td class="text-muted">${tt('history_empty_short', 'Нет операций')}</td></tr>`;
   document.getElementById('adminActivityCard').scrollIntoView({ behavior: 'smooth' });
+}
+
+async function claimOwner(btn) {
+  await withBtn(btn, async () => {
+    await jsonApi('/api/auth/claim_owner', { code: document.getElementById('claimOwnerCode').value });
+    location.href = '/#admin';
+    location.reload();
+  });
 }
 
 async function loadAdmins() {

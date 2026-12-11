@@ -147,6 +147,8 @@ pytest tests/ -v
 
 1. **Neon** (neon.tech) — создайте проект и скопируйте *connection string* (`postgresql://…?sslmode=require`).
 2. **Brevo** (brevo.com) — *Senders, Domains & Dedicated IPs → Senders* — добавьте и подтвердите свою почту как отправителя. Затем *SMTP & API → API Keys* — создайте ключ (`xkeysib-…`).
+   *Можно и без API-ключа:* вкладка **SMTP** → SMTP-ключ, и в Render задать `SMTP_HOST=smtp-relay.brevo.com`, `SMTP_PORT=2525`, `SMTP_USER`, `SMTP_PASSWORD`, `MAIL_FROM` (порт 2525, потому что 25/465/587 на бесплатном Render закрыты).
+   *Можно и вовсе без почты:* сайт работает, только восстановление пароля по почте выключено. Владельцем становится тот, кто введёт в «Аккаунте» код `OWNER_SETUP_CODE` из Render → Environment.
 3. **Render** (render.com) — войдите через GitHub → *New → Blueprint* → выберите этот репозиторий. Render прочитает `render.yaml` и спросит:
    - `OWNER_EMAIL` — ваша почта;
    - `DATABASE_URL` — строка из Neon;

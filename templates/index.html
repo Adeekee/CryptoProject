@@ -24,7 +24,7 @@
   </a>
   <button class="search-trigger" id="searchBtn" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span data-i18n="search_ph">Найти раздел</span><kbd>Ctrl K</kbd></button>
   <div class="header-controls">
-    {% if not user.email_verified %}
+    {% if not user.email_verified and mail_on %}
     <button class="verify-pill" type="button" onclick="switchTab('account')" title="{{ user.email }}"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span data-i18n="verify_pill">Подтвердите почту</span></button>
     {% endif %}
     <div class="lang-switch" role="group" aria-label="Язык"><button class="lang-btn active" data-lang="ru">RU</button><button class="lang-btn" data-lang="kk">KK</button></div>
@@ -1233,6 +1233,15 @@ openssl pkeyutl -verify -pubin -inkey public.pem -rawin -in document.txt -sigfil
   <div class="section-header">
     <h2 data-i18n="acc_title">Аккаунт и безопасность</h2>
     <p data-i18n="acc_sub">Вся криптография этой вкладки работает на вашем аккаунте по-настоящему: scrypt, TOTP, конвертное шифрование, хэши токенов.</p>
+  </div>
+
+  <div class="card" id="claimOwnerCard" style="display:none">
+    <div class="card-title"><span data-i18n="claim_title">Стать владельцем сайта</span></div>
+    <p class="text-muted" style="font-size:0.86rem;margin-bottom:0.75rem" data-i18n="claim_sub">Введите код владельца из настроек хостинга (переменная OWNER_SETUP_CODE). Код срабатывает один раз — пока у сайта нет владельца.</p>
+    <div class="vault-select-row">
+      <input id="claimOwnerCode" class="form-input" style="flex:1" type="password" autocomplete="off" placeholder="OWNER_SETUP_CODE">
+      <button class="btn btn-primary" onclick="claimOwner(this)" data-i18n="claim_btn">Подтвердить</button>
+    </div>
   </div>
 
   <details class="simple-explain">

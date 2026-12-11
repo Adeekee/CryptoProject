@@ -18,11 +18,12 @@ services:
         generateValue: true
       - key: MAIL_FROM_NAME
         value: CryptoLab
-      - key: OWNER_EMAIL           # ваша почта — её владелец получит права владельца сайта
-        sync: false
+      - key: OWNER_SETUP_CODE      # одноразовый код владельца: посмотреть в Render → Environment
+        generateValue: true
       - key: DATABASE_URL          # строка подключения из Neon (postgresql://...)
         sync: false
-      - key: BREVO_API_KEY         # API-ключ Brevo (xkeysib-...)
-        sync: false
-      - key: MAIL_FROM             # адрес отправителя, подтверждённый в Brevo
-        sync: false
+      # Почту можно подключить позже в Render → Environment.
+      # Вариант A (API):  BREVO_API_KEY, MAIL_FROM
+      # Вариант B (SMTP, порт 2525 — бесплатный Render его не блокирует):
+      #   SMTP_HOST=smtp-relay.brevo.com  SMTP_PORT=2525
+      #   SMTP_USER=логин из Brevo (…@smtp-brevo.com)  SMTP_PASSWORD=SMTP-ключ  MAIL_FROM=ваша почта

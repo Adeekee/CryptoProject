@@ -68,6 +68,16 @@ def mail_provider() -> str:
     return "demo"
 
 
+def mail_enabled() -> bool:
+    """Письма реально уходят (или в учебный ящик на ноутбуке). False — хостинг без почтового сервиса."""
+    return mail_provider() != "demo" or not is_production()
+
+
+def owner_setup_code() -> str:
+    """Одноразовый код владельца (переменная OWNER_SETUP_CODE): нужен, когда почта на хостинге не настроена."""
+    return env("OWNER_SETUP_CODE")
+
+
 def demo_mail_enabled() -> bool:
     """Учебный почтовый ящик /mailbox. В боевом режиме выключен всегда: иначе любой прочитал бы чужие коды."""
     return mail_provider() == "demo" and not is_production()

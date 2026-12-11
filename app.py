@@ -56,7 +56,7 @@ if config.is_production():
     if not config.env("SERVER_KEY"):
         print("[CryptoLab] ВНИМАНИЕ: SERVER_KEY не задан — после перезапуска 2FA и коды восстановления перестанут работать")
     if config.mail_provider() == "demo":
-        print("[CryptoLab] ВНИМАНИЕ: почта не настроена (BREVO_API_KEY) — письма с кодами никуда не уйдут")
+        print("[CryptoLab] Почта не настроена (BREVO_API_KEY): восстановление пароля по почте выключено")
     if not database.is_postgres():
         print("[CryptoLab] ВНИМАНИЕ: DATABASE_URL не задан — SQLite на хостинге стирается при каждом перезапуске")
 def _ensure_owner_in_dev() -> None:
@@ -166,7 +166,7 @@ async def index(request: Request):
     user = request.state.user
     return templates.TemplateResponse("index.html", {
         "request": request, "version": int(time.time()),
-        "user": auth.public_user(user), "demo_mail": config.demo_mail_enabled(),
+        "user": auth.public_user(user), "demo_mail": config.demo_mail_enabled(), "mail_on": config.mail_enabled(),
     })
 
 
