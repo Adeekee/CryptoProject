@@ -5,6 +5,7 @@ services:
     name: cryptolab
     runtime: python
     plan: free
+    region: frankfurt         # ближе всего к базе Neon в Европе
     buildCommand: pip install -r requirements.txt -r requirements-prod.txt
     startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips="*"
     healthCheckPath: /healthz
