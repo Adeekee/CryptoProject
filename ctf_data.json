@@ -58,6 +58,47 @@
     "/static/ctf/prikaz_17_v3.txt"
    ],
    "sig": "/static/ctf/prikaz_17.sig.json"
+  },
+  "dh_eve": {
+   "p": 97,
+   "g": 5,
+   "A": 56,
+   "B": 26
+  },
+  "chain": [
+   {
+    "n": 1,
+    "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+    "text": "09:00 adilet вошёл в систему",
+    "hash": "1a4826602a6e4c2fbeaddea470e24c0de8a6ec40d6b8bf274299a91522d2d9f0"
+   },
+   {
+    "n": 2,
+    "prev": "1a4826602a6e4c2fbeaddea470e24c0de8a6ec40d6b8bf274299a91522d2d9f0",
+    "text": "09:12 adilet подписал приказ № 17",
+    "hash": "9dbad2c2f3822e28c9f5b38ef32d73fec867d06da1ccbb121e2d060e33f38871"
+   },
+   {
+    "n": 3,
+    "prev": "9dbad2c2f3822e28c9f5b38ef32d73fec867d06da1ccbb121e2d060e33f38871",
+    "text": "09:30 aigerim вошла в систему",
+    "hash": "7e55e126cde177b238cdf593d362727f9a9c04d76198fb56b1b84f2f352554f1"
+   },
+   {
+    "n": 4,
+    "prev": "7e55e126cde177b238cdf593d362727f9a9c04d76198fb56b1b84f2f352554f1",
+    "text": "09:41 aigerim удалила ведомость",
+    "hash": "2ca85b8d579dbe946cc331eb42c1d1fdda4fd0aedcbb877880eb2cbe899556ee"
+   },
+   {
+    "n": 5,
+    "prev": "2ca85b8d579dbe946cc331eb42c1d1fdda4fd0aedcbb877880eb2cbe899556ee",
+    "text": "10:05 adilet вышел из системы",
+    "hash": "298f95a6e19c64ce035c4348881c8ac8a301b1cd538dd9ea8ab8805169bb19c9"
+   }
+  ],
+  "kanon": {
+   "password": "kyzylorda2026"
   }
  },
  "hashes": {
@@ -72,6 +113,9 @@
   "vigenere_ru": "6ad33a578a010d69f4e9fcaac0c62b3b9240a245f92e5fda0a40c417c31c6458",
   "stego": "483a105f7b91b9533c834226332974dfc22ddb701734cc9c2a761ab6b2b803e7",
   "rsa_toy": "d7482d1460e4170a1876d77f29732a64d2cd1c76a6da59feb1c1abe26df3ded2",
-  "signature": "ed326bff81708b085489af0a9e059d029492bb3dd2a7922f97286cafe57ed5a6"
+  "signature": "ed326bff81708b085489af0a9e059d029492bb3dd2a7922f97286cafe57ed5a6",
+  "dh_eve": "076d261e0cc5bae39025ec407f5e60d929c22b2de286fdfafa8389ed41ee954e",
+  "chain_forgery": "92755ca07f816b5d2c1b702f84fe37a644a16cf876a5f37596c7dc89c60848b0",
+  "kanon": "512d80a375934e017fd2e3fe9f51808727afa7ad6c479d5704cb68add426cb6e"
  }
 }

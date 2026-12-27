@@ -340,54 +340,108 @@ async function ntDelete(id) { await jsonApi(`/api/notes/${id}`, undefined, 'DELE
 //  4. КРИПТОКВЕСТ
 // ═══════════════════════════════════════════════════════════════
 let CTF = null, ctfOpen = null;
-const LEVELS = { 1: ['ctf_lvl1', '🟢 Новичок'], 2: ['ctf_lvl2', '🟡 Исследователь'], 3: ['ctf_lvl3', '🔴 Эксперт'] };
+const LEVELS = { 1: ['ctf_lvl1', 'Новичок'], 2: ['ctf_lvl2', 'Исследователь'], 3: ['ctf_lvl3', 'Эксперт'], 4: ['ctf_lvl4', 'Мастер'] };
+
+// Линейные иконки заданий (в стиле бокового меню)
+const CTF_ICO = {
+  caesar_hello: '<path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/><path d="M9 15l3-7 3 7M10.2 12.5h3.6"/>',
+  base64: '<path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/>',
+  avalanche: '<path d="M2 12c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/><path d="M2 18c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/><path d="M2 6c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/>',
+  caesar_ru: '<path d="M3 3v18h18"/><path d="M7 16V9M12 16V5M17 16v-4"/>',
+  vigenere_en: '<circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.3-9.3M16 6l3 3M14 8l2 2"/>',
+  fernet: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1.3"/>',
+  hmac: '<circle cx="12" cy="9" r="5"/><path d="M8.5 13 7 21l5-2.5L17 21l-1.5-8"/>',
+  hash_dict: '<path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M9 7h7M9 11h5"/>',
+  vigenere_ru: '<circle cx="11" cy="11" r="7"/><path d="m21 21-5-5"/><path d="M8.5 11h5M11 8.5v5"/>',
+  stego: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/>',
+  rsa_toy: '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15v3M8 18h4"/>',
+  signature: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  dh_eve: '<circle cx="5" cy="12" r="3"/><circle cx="19" cy="12" r="3"/><path d="M8 12h8"/><path d="M12 4a4 4 0 0 1 4 4M12 4a4 4 0 0 0-4 4"/><circle cx="12" cy="4" r="1"/>',
+  chain_forgery: '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+  kanon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12h6M12 9v6"/>',
+};
+const ctfSvg = (id, size = 22) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${CTF_ICO[id] || '<circle cx="12" cy="12" r="9"/>'}</svg>`;
+const CTF_CHECK = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
+
+// Достижения: считаются по тем же данным, что и карточки
+function ctfBadges() {
+  const ch = CTF.challenges, solved = ch.filter(c => c.solved);
+  const lvlDone = lv => ch.filter(c => c.level === lv).every(c => c.solved);
+  const list = [
+    ['first', tt('ach_first', 'Первый флаг'), tt('ach_first_d', 'Решите любое задание'), solved.length >= 1],
+    ['clean', tt('ach_clean', 'Без подсказок'), tt('ach_clean_d', '3 задания без подсказки'), solved.filter(c => !c.hint_used).length >= 3],
+    ['blood', tt('ach_blood', 'Первая кровь'), tt('ach_blood_d', 'Решите задание раньше всех'), ch.some(c => c.first_blood && c.first_blood === CTF.username)],
+    ['l1', tt('ctf_lvl1', 'Новичок'), tt('ach_level_d', 'Все задания уровня'), lvlDone(1)],
+    ['l2', tt('ctf_lvl2', 'Исследователь'), tt('ach_level_d', 'Все задания уровня'), lvlDone(2)],
+    ['l3', tt('ctf_lvl3', 'Эксперт'), tt('ach_level_d', 'Все задания уровня'), lvlDone(3)],
+    ['l4', tt('ctf_lvl4', 'Мастер'), tt('ach_level_d', 'Все задания уровня'), lvlDone(4)],
+    ['all', tt('ach_all', 'Криптограф'), tt('ach_all_d', 'Все задания квеста'), solved.length === ch.length],
+  ];
+  const got = list.filter(b => b[3]).length;
+  document.getElementById('ctfBadges').innerHTML =
+    `<span class="ctf-badges-label">${tt('ach_title', 'Достижения')} ${got}/${list.length}</span>` +
+    list.map(b => `<span class="ctf-badge ${b[3] ? 'on' : ''}" title="${escH(b[2])}">${b[3] ? '★' : '☆'} ${escH(b[1])}</span>`).join('');
+}
 
 async function ctfLoad() {
   CTF = await jsonApi(`/api/ctf/challenges?lang=${LANG()}`);
   document.getElementById('ctfPoints').textContent = `${CTF.points}`;
   document.getElementById('ctfSolved').textContent = `${CTF.solved}/${CTF.total}`;
   document.getElementById('ctfBar').style.width = `${CTF.points / CTF.max * 100}%`;
+  ctfBadges();
   ctfRender();
   ctfLeaders();
 }
 
 function ctfRender() {
   const grid = document.getElementById('ctfGrid');
-  grid.innerHTML = [1, 2, 3].map(lv => {
+  const levels = [...new Set(CTF.challenges.map(c => c.level))].sort();
+  grid.innerHTML = levels.map(lv => {
     const items = CTF.challenges.filter(c => c.level === lv);
+    const done = items.filter(c => c.solved).length;
     const cards = items.map(c => `
-      <div class="ctf-card ${c.solved ? 'solved' : ''} ${ctfOpen === c.id ? 'open' : ''}" onclick="ctfToggle('${c.id}')">
-        <div class="ctf-card-head"><span class="ctf-card-ico">${c.solved ? '✅' : c.icon}</span><span class="ctf-pts">${c.solved ? '+' + c.earned : c.points}</span></div>
+      <button type="button" class="ctf-card lvl-${lv} ${c.solved ? 'solved' : ''} ${ctfOpen === c.id ? 'open' : ''} ${c.id === CTF.justSolved ? 'just' : ''}" onclick="ctfToggle('${c.id}')" aria-expanded="${ctfOpen === c.id}">
+        <div class="ctf-card-head"><span class="ctf-card-ico">${c.solved ? CTF_CHECK : ctfSvg(c.id)}</span><span class="ctf-pts">${c.solved ? '+' + c.earned : c.points}</span></div>
         <div class="ctf-card-title">${escH(c.title)}</div>
-        <div class="ctf-card-meta">👥 ${c.solvers} ${tt('ctf_solvers', 'решили')}${c.first_blood ? ` · 🩸 ${escH(c.first_blood)}` : ''}${c.hint_used && !c.solved ? ' · 💡' : ''}</div>
-      </div>`).join('');
+        <div class="ctf-card-meta">${c.solvers} ${tt('ctf_solvers', 'решили')}${c.first_blood ? ` · ${tt('ctf_first_short', 'первым')}: ${escH(c.first_blood)}` : ''}${c.hint_used && !c.solved ? ` · ${tt('ctf_hint_used', 'с подсказкой')}` : ''}</div>
+      </button>`).join('');
     const openC = items.find(c => c.id === ctfOpen);
-    return `<div class="ctf-level-title">${tt(LEVELS[lv][0], LEVELS[lv][1])} · ${items[0].points} ${tt('ctf_pts', 'очков')}</div>
+    return `<div class="ctf-level-title lvl-${lv}"><i></i>${tt(LEVELS[lv][0], LEVELS[lv][1])} · ${items[0].points} ${tt('ctf_pts', 'очков')}
+        <span class="ctf-level-count">${done}/${items.length}</span>${lv === 4 ? `<span class="ctf-new">${tt('ctf_new', 'новое')}</span>` : ''}</div>
       <div class="ctf-grid">${cards}</div>${openC ? ctfDetail(openC) : ''}`;
   }).join('');
 }
 
+function ctfNextId(fromId) {
+  const ch = CTF.challenges, i = ch.findIndex(c => c.id === fromId);
+  const after = ch.slice(i + 1).concat(ch.slice(0, i)).find(c => !c.solved);
+  return after ? after.id : null;
+}
+
 function ctfDetail(c) {
   const toolNames = { theory: tt('tab_theory', 'Теория'), sha: 'SHA-256', fernet: 'Fernet', hmac: 'HMAC', cryptanalysis: tt('tab_cryptanalysis', 'Криптоанализ'),
-    stego: tt('tab_stego', 'Стеганография'), verify: tt('tab_verify', 'Проверить документ') };
-  return `<div class="ctf-detail" id="ctfDetail">
-    <div class="card-title" style="margin-bottom:0.5rem"><span class="icon">${c.icon}</span> ${escH(c.title)} <span class="ctf-pts" style="margin-left:auto">${c.points}</span></div>
+    stego: tt('tab_stego', 'Стеганография'), verify: tt('tab_verify', 'Проверить документ'), ecdh: tt('tab_ecdh', 'Обмен ключами'), account: tt('tab_account', 'Аккаунт') };
+  const next = c.solved ? ctfNextId(c.id) : null;
+  return `<div class="ctf-detail lvl-${c.level}" id="ctfDetail">
+    <div class="card-title" style="margin-bottom:0.5rem"><span class="ctf-detail-ico">${ctfSvg(c.id, 20)}</span> ${escH(c.title)} <span class="ctf-pts" style="margin-left:auto">${c.points}</span></div>
     <div class="ctf-detail-text">${c.text}</div>
-    ${c.solved ? `<div class="alert alert-success" style="margin-top:0.9rem"><span class="alert-icon">🎉</span><span>${tt('ctf_done', 'Решено!')} +${c.earned}</span></div>` : `
+    ${c.solved ? `<div class="ctf-solved-row"><span><b>${tt('ctf_done', 'Решено!')}</b> +${c.earned}</span>
+        ${next ? `<button class="btn btn-primary btn-sm" onclick="ctfToggle('${next}')">${tt('ctf_next', 'Следующее задание')}</button>` : `<span>${tt('ctf_all_done', 'Все задания решены!')}</span>`}</div>` : `
     <div class="ctf-answer-row">
       <input class="form-input" id="ctfAnswer" placeholder="${tt('ctf_flag_ph', 'Ваш ответ / флаг')}" onkeydown="if(event.key==='Enter')ctfSubmit('${c.id}', this.nextElementSibling)">
       <button class="btn btn-primary" onclick="ctfSubmit('${c.id}', this)">${tt('ctf_check', 'Проверить')}</button>
     </div>`}
     <div class="btn-group" style="margin-top:0.75rem">
-      ${c.tool ? `<button class="btn btn-secondary btn-sm" onclick="switchTab('${c.tool}')">🧰 ${tt('ctf_open_tool', 'Открыть инструмент')}: ${toolNames[c.tool]}</button>` : ''}
-      ${!c.hint && !c.solved ? `<button class="btn btn-secondary btn-sm" onclick="ctfHint('${c.id}', this)">💡 ${tt('ctf_hint', 'Подсказка (−30 %)')}</button>` : ''}
+      ${c.tool ? `<button class="btn btn-secondary btn-sm" onclick="switchTab('${c.tool}')">${tt('ctf_open_tool', 'Открыть инструмент')}: ${toolNames[c.tool] || c.tool}</button>` : ''}
+      ${!c.hint && !c.solved ? `<button class="btn btn-secondary btn-sm" onclick="ctfHint('${c.id}', this)">${tt('ctf_hint', 'Подсказка (−30 %)')}</button>` : ''}
     </div>
-    ${c.hint ? `<div class="ctf-hint">💡 ${c.hint}</div>` : ''}
+    ${c.hint ? `<div class="ctf-hint"><b>${tt('ctf_hint_label', 'Подсказка')}:</b> ${c.hint}</div>` : ''}
   </div>`;
 }
 
 function ctfToggle(id) {
   ctfOpen = ctfOpen === id ? null : id;
+  CTF.justSolved = null;
   ctfRender();
   if (ctfOpen) setTimeout(() => { document.getElementById('ctfDetail')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); document.getElementById('ctfAnswer')?.focus(); }, 50);
 }
@@ -403,11 +457,13 @@ async function ctfSubmit(id, btn) {
   await withBtn(btn, async () => {
     const d = await jsonApi(`/api/ctf/${id}/submit`, { answer: input.value });
     if (d.correct) {
-      toast(`🎉 ${tt('ctf_correct', 'Верно!')} +${d.points || 0}${d.first_blood ? ' · 🩸 ' + tt('ctf_first', 'Вы решили первым!') : ''}`);
+      toast(`${tt('ctf_correct', 'Верно!')} +${d.points || 0}${d.first_blood ? ' · ' + tt('ctf_first', 'Вы решили первым!') : ''}`);
       await ctfLoad();
+      CTF.justSolved = id;
+      ctfRender();
     } else {
       input.classList.remove('shake'); void input.offsetWidth; input.classList.add('shake');
-      toast(`❌ ${tt('ctf_wrong', 'Неверно')}. ${tt('ctf_left', 'Осталось попыток')}: ${d.left}`, 'danger');
+      toast(`${tt('ctf_wrong', 'Неверно')}. ${tt('ctf_left', 'Осталось попыток')}: ${d.left}`, 'danger');
     }
   });
 }

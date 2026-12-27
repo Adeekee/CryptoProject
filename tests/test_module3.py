@@ -101,3 +101,22 @@ def test_ecdh_shared_secret(client):
     assert d["alice"]["public"] != d["bob"]["public"] and len(d["alice"]["public"]) == 64
     assert d["decrypted"] == "Сәлем, Боб!" and d["eve"]["decrypt_ok"] is False
     assert d["eve"]["guess"] != d["alice"]["shared"]
+
+
+def test_master_level_challenges_are_solvable(client):
+    """Ответы не записаны в тест: они вычисляются так же, как их нашёл бы студент."""
+    import features
+    D = features.D
+    dh = D["dh_eve"]
+    a = next(x for x in range(1, dh["p"]) if pow(dh["g"], x, dh["p"]) == dh["A"])
+    secret = pow(dh["B"], a, dh["p"])
+    forged = next(r["n"] for r in D["chain"]
+                  if hashlib.sha256((r["prev"] + "|" + r["text"]).encode()).hexdigest() != r["hash"])
+    prefix = hashlib.sha1(D["kanon"]["password"].encode()).hexdigest()[:5]
+    assert client.post("/api/ctf/dh_eve/submit", json={"answer": "1"}).json()["correct"] is False
+    for cid, ans in (("dh_eve", str(secret)), ("chain_forgery", str(forged)), ("kanon", prefix.lower())):
+        r = client.post(f"/api/ctf/{cid}/submit", json={"answer": ans}).json()
+        assert r["correct"] and r["points"] == 250, cid
+    d = client.get("/api/ctf/challenges").json()
+    assert d["total"] == 15 and d["max"] == 2200 and d["username"] == "teacher"
+    assert sum(1 for c in d["challenges"] if c["level"] == 4 and c["solved"]) == 3

@@ -141,6 +141,47 @@ CHALLENGES: List[Dict] = [
                      f" · <a href='{D['signature']['sig']}' download>⬇ қолтаңба .sig.json</a>"),
             "hint": "«Құжатты тексеру» беті: әр нұсқаны бір қолтаңбамен бірге жүктеңіз."}},
 ]
+
+# ── Уровень «Мастер»: задания на нововведения версии 3.1 ──
+_dh, _ch = D["dh_eve"], D["chain"]
+_chain_html = "<ol class='ctf-chain'>" + "".join(
+    f"<li><b>#{r['n']}</b> {r['text']}<span class='mono'>prev {r['prev'][:16]}… · hash {r['hash'][:16]}…</span></li>"
+    for r in _ch) + "</ol>"
+_chain_full = "<details class='ctf-raw'><summary>{}</summary><pre class='mono'>" + "\n".join(
+    f"#{r['n']} prev={r['prev']}\n   text={r['text']}\n   hash={r['hash']}" for r in _ch) + "</pre></details>"
+CHALLENGES += [
+    {"id": "dh_eve", "level": 4, "points": 250, "icon": "⇄", "tool": "ecdh",
+     "ru": {"title": "Ева подслушивает",
+            "text": (f"Алиса и Боб договорились о ключе по Диффи–Хеллману: p = <b>{_dh['p']}</b>, g = <b>{_dh['g']}</b>. "
+                     f"Ева перехватила A = <b>{_dh['A']}</b> и B = <b>{_dh['B']}</b>. Числа маленькие — помогите Еве. "
+                     "Ответ — общий секрет."),
+            "hint": f"Найдите a, при котором {_dh['g']}^a mod {_dh['p']} = {_dh['A']} (перебор a от 1 до 96). Секрет = B^a mod p. В Python: next(a for a in range(1, 97) if pow(5, a, 97) == {_dh['A']})."},
+     "kk": {"title": "Ева тыңдап отыр",
+            "text": (f"Алиса мен Боб Диффи–Хеллман бойынша кілт келісті: p = <b>{_dh['p']}</b>, g = <b>{_dh['g']}</b>. "
+                     f"Ева A = <b>{_dh['A']}</b> және B = <b>{_dh['B']}</b> мәндерін ұстап алды. Сандар кішкентай — Еваға көмектесіңіз. "
+                     "Жауап — ортақ құпия."),
+            "hint": f"{_dh['g']}^a mod {_dh['p']} = {_dh['A']} болатын a-ны табыңыз (a-ны 1-ден 96-ға дейін іріктеу). Құпия = B^a mod p."}},
+    {"id": "chain_forgery", "level": 4, "points": 250, "icon": "⛓", "tool": "sha",
+     "ru": {"title": "Подчищенный журнал",
+            "text": ("Журнал сервера — хэш-цепочка: hash = SHA-256(prev + \"|\" + text). Кто-то поправил одну запись, "
+                     "но хэши оставил прежними. Какая запись подделана? Ответ — её номер." + _chain_html +
+                     _chain_full.format("Полные хэши для проверки")),
+            "hint": "Для каждой записи посчитайте SHA-256 строки prev|text (prev целиком, без пробелов вокруг |) на вкладке SHA-256 и сравните с hash. Так же работает «Неизменяемый журнал» в админ-панели."},
+     "kk": {"title": "Тазаланған журнал",
+            "text": ("Сервер журналы — хэш-тізбек: hash = SHA-256(prev + \"|\" + text). Біреу бір жазбаны түзеткен, "
+                     "бірақ хэштерді өзгертпеген. Қай жазба жалған? Жауап — оның нөмірі." + _chain_html +
+                     _chain_full.format("Тексеруге арналған толық хэштер")),
+            "hint": "Әр жазба үшін SHA-256 бетінде prev|text жолының хэшін есептеп, hash-пен салыстырыңыз."}},
+    {"id": "kanon", "level": 4, "points": 250, "icon": "⚠", "tool": "account",
+     "ru": {"title": "Что уходит в сеть",
+            "text": (f"Студент проверяет пароль <code>{D['kanon']['password']}</code> на утечку через Have I Been Pwned. "
+                     "Какие символы браузер отправит в интернет? Ответ — эти символы."),
+            "hint": "k-анонимность: в сеть уходят первые 5 символов SHA-1 пароля в верхнем регистре. Вкладка «Аккаунт» → «Не утёк ли ваш пароль?» показывает их на шаге 2."},
+     "kk": {"title": "Желіге не кетеді",
+            "text": (f"Студент <code>{D['kanon']['password']}</code> құпиясөзін Have I Been Pwned арқылы тексереді. "
+                     "Браузер интернетке қандай таңбаларды жібереді? Жауап — сол таңбалар."),
+            "hint": "k-анонимдік: желіге құпиясөздің SHA-1 мәнінің алғашқы 5 таңбасы (бас әріптермен) кетеді. «Аккаунт» → «Құпиясөзіңіз ағып кетпеді ме?» 2-қадамда көрсетеді."}},
+]
 CH_BY_ID = {c["id"]: c for c in CHALLENGES}
 CTF_MAX = sum(c["points"] for c in CHALLENGES)
 
@@ -186,7 +227,7 @@ def api_ctf_list(request: Request, lang: str = "ru"):
             "earned": solved[c["id"]]["points"] if c["id"] in solved else 0,
             "solvers": stats.get(c["id"], 0), "first_blood": first.get(c["id"]),
         })
-    return {"challenges": out, "points": ctf_points(u["id"]), "max": CTF_MAX,
+    return {"challenges": out, "points": ctf_points(u["id"]), "max": CTF_MAX, "username": u["username"],
             "solved": len(solved), "total": len(CHALLENGES)}
 
 

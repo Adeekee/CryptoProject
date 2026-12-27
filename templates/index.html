@@ -1282,13 +1282,14 @@ openssl pkeyutl -verify -pubin -inkey public.pem -rawin -in document.txt -sigfil
 <div class="tab-panel" id="tab-ctf">
   <div class="section-header">
     <h2 data-i18n="ctf_title">Криптоквест</h2>
-    <p data-i18n="ctf_sub">12 заданий от простого к сложному. Каждое решается инструментами этой лаборатории. Найдите флаг, наберите очки и попадите в таблицу лидеров группы.</p>
+    <p data-i18n="ctf_sub">15 заданий от простого к сложному. Каждое решается инструментами этой лаборатории. Найдите флаг, наберите очки и попадите в таблицу лидеров группы.</p>
   </div>
   <div class="ctf-hero">
     <div class="ctf-hero-stat"><div class="ctf-big" id="ctfPoints">0</div><div class="text-muted" data-i18n="ctf_points">очков</div></div>
-    <div class="ctf-hero-stat"><div class="ctf-big" id="ctfSolved">0/12</div><div class="text-muted" data-i18n="ctf_solved">решено</div></div>
+    <div class="ctf-hero-stat"><div class="ctf-big" id="ctfSolved">0/15</div><div class="text-muted" data-i18n="ctf_solved">решено</div></div>
     <div class="ctf-hero-stat"><div class="ctf-big" id="ctfRank">—</div><div class="text-muted" data-i18n="ctf_rank">место</div></div>
     <div class="ctf-progress"><div id="ctfBar"></div></div>
+    <div class="ctf-badges" id="ctfBadges"></div>
     <div class="ctf-rules text-muted" data-i18n="ctf_rules">🔐 Ответы хранятся на сервере только как SHA-256 — даже в исходном коде их нет. Подсказка снижает награду до 70 %. Не больше 10 неверных попыток за 5 минут.</div>
   </div>
   <div class="ctf-layout">
@@ -1560,7 +1561,7 @@ DEK ──Fernet──► ваши приватные ключи (в базе т
       <p>Python · FastAPI · SQLite / PostgreSQL</p>
       <p>cryptography · hashlib · hmac</p>
       <p>Web Crypto API · AES-GCM</p>
-      <p data-i18n="footer_tests">82 автоматических теста</p>
+      <p data-i18n="footer_tests">83 автоматических теста</p>
     </div>
   </div>
   <div class="footer-bottom">
