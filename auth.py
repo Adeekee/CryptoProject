@@ -676,7 +676,18 @@ def api_resend_verification(request: Request):
     u = require_user(request)
     if u["email_verified"]:
         return {"ok": True, "already": True}
-    return {"ok": True, "mail_mode": send_verification(u, request)}
+    if not config.mail_enabled():
+        raise HTTPException(503, "err_mail_off")
+    rate_limit(request, "resend_verify", 10, 900)
+    recent = db.query_one(
+        "SELECT COUNT(*) AS n FROM email_tokens WHERE user_id=? AND purpose='verify' AND created_at>?",
+        (u["id"], db.now() - 15 * 60))["n"]
+    if recent >= 3:   # не больше 3 писем за 15 минут
+        raise HTTPException(429, "err_verify_rate")
+    mode = send_verification(u, request)
+    if mode == "error":
+        raise HTTPException(502, "err_mail_send")
+    return {"ok": True, "mail_mode": mode, "email": u["email"]}
 
 
 @router.get("/api/demo/mailbox")

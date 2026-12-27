@@ -120,3 +120,11 @@ def test_master_level_challenges_are_solvable(client):
     d = client.get("/api/ctf/challenges").json()
     assert d["total"] == 15 and d["max"] == 2200 and d["username"] == "teacher"
     assert sum(1 for c in d["challenges"] if c["level"] == 4 and c["solved"]) == 3
+
+
+def test_resend_verification_limits(client):
+    for _ in range(2):
+        r = client.post("/api/auth/resend_verification")
+        assert r.status_code == 200 and r.json()["mail_mode"] == "demo"
+    # регистрация уже отправила одно письмо → это четвёртое за 15 минут
+    assert client.post("/api/auth/resend_verification").status_code == 429

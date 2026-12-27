@@ -64,10 +64,14 @@ async function logout() {
 
 async function resendVerification(btn) {
   await withBtn(btn, async () => {
-    await jsonApi('/api/auth/resend_verification', {});
-    toast(tt('verify_resent', 'Письмо отправлено ещё раз'));
+    const d = await jsonApi('/api/auth/resend_verification', {});
+    if (d.already) { toast(tt('verify_already', 'Почта уже подтверждена')); return; }
+    if (d.mail_mode === 'demo') { toast(tt('verify_demo', 'Письмо в учебном ящике: откройте /mailbox')); return; }
+    toast(`${tt('verify_sent_to', 'Письмо со ссылкой отправлено на')} ${d.email}. ${tt('verify_spam', 'Если его нет во «Входящих», проверьте «Спам».')}`);
   });
 }
+// Кнопка «Подтвердите почту» в шапке сразу отправляет письмо
+const sendVerifyEmail = btn => resendVerification(btn);
 
 // ═════════════ Загрузка вкладки ═════════════
 async function loadAccount() {
@@ -82,7 +86,7 @@ function renderProfile() {
   const roleName = roleLabel(ME.role);
   document.getElementById('profileKv').innerHTML = `
     <dt>${tt('f_username', 'Логин')}</dt><dd>${escH(ME.username)}</dd>
-    <dt>E-mail</dt><dd>${escH(ME.email)} ${ME.email_verified ? '<span class="badge badge-success">✓</span>' : `<span class="badge badge-danger">${tt('not_verified', 'не подтверждена')}</span>`}</dd>
+    <dt>E-mail</dt><dd>${escH(ME.email)} ${ME.email_verified ? '<span class="badge badge-success">✓</span>' : `<span class="badge badge-danger">${tt('not_verified', 'не подтверждена')}</span> <button class="btn btn-secondary btn-sm" onclick="resendVerification(this)">${tt('verify_send_btn', 'Отправить письмо')}</button>`}</dd>
     <dt>${tt('role', 'Роль')}</dt><dd>${roleName}</dd>
     <dt>${tt('created', 'Создан')}</dt><dd>${fmtTs(ME.created_at)}</dd>
     <dt>${tt('last_login', 'Последний вход')}</dt><dd>${fmtTs(ME.last_login_at)}</dd>
