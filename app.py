@@ -41,6 +41,7 @@ import auth
 import config
 import database
 import features
+import module3
 
 MAX_FILE_SIZE = 10 * 1024 * 1024  # 10 МБ
 
@@ -70,6 +71,7 @@ def _ensure_owner_in_dev() -> None:
 
 app.include_router(auth.router)
 app.include_router(features.router)
+app.include_router(module3.router)
 database.init_db()
 _ensure_owner_in_dev()
 
@@ -77,7 +79,7 @@ _ensure_owner_in_dev()
 # ── Доступ только после входа ───────────────────────────────────────
 PUBLIC_PAGES = {"/login", "/register", "/forgot", "/reset", "/verify", "/mailbox"}
 PUBLIC_PREFIXES = ("/static/", "/api/auth/", "/api/i18n/", "/api/demo/mailbox", "/docs", "/redoc", "/healthz",
-                   "/openapi.json", "/favicon", "/note/", "/api/notes/public/")
+                   "/openapi.json", "/favicon", "/note/", "/api/notes/public/", "/v/", "/api/registry/public/")
 
 # Операции, которые записываются в историю пользователя автоматически (только метаданные)
 ACTIVITY_LABELS = {
@@ -127,7 +129,7 @@ async def auth_and_security_middleware(request: Request, call_next):
             "default-src 'self'; script-src 'self' 'unsafe-inline'; "
             "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
             "font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; "
-            "connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+            "connect-src 'self' https://api.pwnedpasswords.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
         )
     if path.startswith("/static") or not path.startswith("/api/") or path.startswith(("/api/auth", "/api/account", "/api/vault")):
         response.headers["Cache-Control"] = "no-cache, no-store, must-revalidate"
@@ -208,6 +210,12 @@ async def page_verify(request: Request):
 async def page_note(request: Request, nid: str):
     """Страница самоуничтожающейся записки — доступна без входа (её открывает получатель)."""
     return templates.TemplateResponse("note.html", {"request": request, "version": int(time.time())})
+
+
+@app.get("/v/{doc_id}", response_class=HTMLResponse)
+async def page_registry_verify(request: Request, doc_id: str):
+    """Публичная проверка документа из реестра — сюда ведёт QR-код на сертификате."""
+    return templates.TemplateResponse("registry.html", {"request": request, "version": int(time.time())})
 
 
 @app.get("/mailbox", response_class=HTMLResponse)

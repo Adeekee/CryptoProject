@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="/static/style.css?v={{ version }}">
   <link rel="stylesheet" href="/static/auth.css?v={{ version }}">
   <link rel="stylesheet" href="/static/features.css?v={{ version }}">
+  <link rel="stylesheet" href="/static/module3.css?v={{ version }}">
   <link rel="stylesheet" href="/static/official.css?v={{ version }}">
 </head>
 <body data-role="{{ user.role }}">
@@ -61,35 +62,37 @@
       <button class="nav-tab side-item" data-tab="fernet"><span class="side-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span class="side-text"><span class="side-label" data-i18n="tab_fernet">Сейф с ключом (Fernet)</span><span class="side-sub" data-i18n="nav_sub_fernet">Шифрование и расшифровка</span></span></button>
       <button class="nav-tab side-item" data-tab="filehash"><span class="side-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="m9 15 2 2 4-4"/></svg></span><span class="side-text"><span class="side-label" data-i18n="tab_file_hash">Отпечаток файла</span><span class="side-sub" data-i18n="nav_sub_filehash">Целостность любого файла</span></span></button>
       <button class="nav-tab side-item" data-tab="hmac"><span class="side-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.3-9.3M16 6l3 3M14 8l2 2"/></svg></span><span class="side-text"><span class="side-label" data-i18n="tab_hmac">Общая печать (HMAC)</span><span class="side-sub" data-i18n="nav_sub_hmac">Хэш с секретным ключом</span></span></button>
+      <button class="nav-tab side-item" data-tab="ecdh"><span class="side-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="12" r="3"/><path d="M9 12h6M12 5v3M12 16v3"/></svg></span><span class="side-text"><span class="side-label" data-i18n="tab_ecdh">Обмен ключами (ECDH)</span><span class="side-sub" data-i18n="nav_sub_ecdh">Общий секрет по открытому каналу</span></span><span class="side-new" title="новое в этой версии"></span></button>
     </div>
     <div class="side-group"><div class="side-group-title" data-i18n="nav_g_sign">Цифровая подпись</div>
       <button class="nav-tab side-item" data-tab="sign"><span class="side-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><span class="side-text"><span class="side-label" data-i18n="tab_sign">Поставить подпись</span><span class="side-sub" data-i18n="nav_sub_sign">Ключи Ed25519 / RSA-PSS</span></span></button>
       <button class="nav-tab side-item" data-tab="verify"><span class="side-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="side-text"><span class="side-label" data-i18n="tab_verify">Проверить документ</span><span class="side-sub" data-i18n="nav_sub_verify">Настоящий или подделка</span></span></button>
+      <button class="nav-tab side-item" data-tab="registry"><span class="side-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M14 21h3M21 17v4h-4"/></svg></span><span class="side-text"><span class="side-label" data-i18n="tab_registry">Реестр документов</span><span class="side-sub" data-i18n="nav_sub_registry">Подпись сервера и проверка по QR</span></span><span class="side-new" title="новое в этой версии"></span></button>
     </div>
     <div class="side-group"><div class="side-group-title" data-i18n="nav_g_lab">Практикум</div>
-      <button class="nav-tab side-item" data-tab="cryptanalysis"><span class="side-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16V9M12 16V5M17 16v-4"/></svg></span><span class="side-text"><span class="side-label" data-i18n="tab_cryptanalysis">Криптоанализ</span><span class="side-sub" data-i18n="nav_sub_ca">Взлом шифров без ключа</span></span><span class="side-new" title="новое во втором модуле"></span></button>
-      <button class="nav-tab side-item" data-tab="stego"><span class="side-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg></span><span class="side-text"><span class="side-label" data-i18n="tab_stego">Стеганография</span><span class="side-sub" data-i18n="nav_sub_stego">Секрет внутри картинки</span></span><span class="side-new" title="новое во втором модуле"></span></button>
-      <button class="nav-tab side-item" data-tab="notes"><span class="side-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3.2.3 1.6 1.4 2.7 2.5 2.7z"/></svg></span><span class="side-text"><span class="side-label" data-i18n="tab_notes">Секретные записки</span><span class="side-sub" data-i18n="nav_sub_notes">Сгорают после прочтения</span></span><span class="side-new" title="новое во втором модуле"></span></button>
+      <button class="nav-tab side-item" data-tab="cryptanalysis"><span class="side-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16V9M12 16V5M17 16v-4"/></svg></span><span class="side-text"><span class="side-label" data-i18n="tab_cryptanalysis">Криптоанализ</span><span class="side-sub" data-i18n="nav_sub_ca">Взлом шифров без ключа</span></span></button>
+      <button class="nav-tab side-item" data-tab="stego"><span class="side-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg></span><span class="side-text"><span class="side-label" data-i18n="tab_stego">Стеганография</span><span class="side-sub" data-i18n="nav_sub_stego">Секрет внутри картинки</span></span></button>
+      <button class="nav-tab side-item" data-tab="notes"><span class="side-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3.2.3 1.6 1.4 2.7 2.5 2.7z"/></svg></span><span class="side-text"><span class="side-label" data-i18n="tab_notes">Секретные записки</span><span class="side-sub" data-i18n="nav_sub_notes">Сгорают после прочтения</span></span></button>
     </div>
     <div class="side-group"><div class="side-group-title" data-i18n="nav_g_check">Проверь себя</div>
-      <button class="nav-tab side-item" data-tab="ctf"><span class="side-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4a2 2 0 0 1 0-4h2M18 9h2a2 2 0 0 0 0-4h-2"/><path d="M6 3h12v7a6 6 0 0 1-12 0z"/><path d="M12 16v4M8 21h8"/></svg></span><span class="side-text"><span class="side-label" data-i18n="tab_ctf">Криптоквест</span><span class="side-sub" data-i18n="nav_sub_ctf">12 заданий и таблица лидеров</span></span><span class="side-new" title="новое во втором модуле"></span></button>
-      <button class="nav-tab side-item" data-tab="quiz"><span class="side-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span><span class="side-text"><span class="side-label" data-i18n="tab_quiz">Тест</span><span class="side-sub" data-i18n="nav_sub_quiz">10 вопросов, оценка A–F</span></span><span class="side-new" title="новое во втором модуле"></span></button>
+      <button class="nav-tab side-item" data-tab="ctf"><span class="side-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4a2 2 0 0 1 0-4h2M18 9h2a2 2 0 0 0 0-4h-2"/><path d="M6 3h12v7a6 6 0 0 1-12 0z"/><path d="M12 16v4M8 21h8"/></svg></span><span class="side-text"><span class="side-label" data-i18n="tab_ctf">Криптоквест</span><span class="side-sub" data-i18n="nav_sub_ctf">12 заданий и таблица лидеров</span></span></button>
+      <button class="nav-tab side-item" data-tab="quiz"><span class="side-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span><span class="side-text"><span class="side-label" data-i18n="tab_quiz">Тест</span><span class="side-sub" data-i18n="nav_sub_quiz">10 вопросов, оценка A–F</span></span></button>
     </div>
     <div class="side-group"><div class="side-group-title" data-i18n="nav_g_report">Отчётность</div>
       <button class="nav-tab side-item" data-tab="report"><span class="side-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span><span class="side-text"><span class="side-label" data-i18n="tab_report">Отчёт</span><span class="side-sub" data-i18n="nav_sub_report">Задания варианта 6 → PDF</span></span></button>
       <button class="nav-tab side-item" data-tab="honest"><span class="side-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6M12 19h8"/></svg></span><span class="side-text"><span class="side-label" data-i18n="tab_honest">Честность системы</span><span class="side-sub" data-i18n="nav_sub_honest">Самотест и проверка в консоли</span></span></button>
     </div>
     <div class="side-group"><div class="side-group-title" data-i18n="nav_g_account">Мой аккаунт</div>
-      <button class="nav-tab side-item" data-tab="account"><span class="side-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="side-text"><span class="side-label" data-i18n="tab_account">Аккаунт и безопасность</span><span class="side-sub" data-i18n="nav_sub_account">Пароль, 2FA, сейф ключей</span></span><span class="side-new" title="новое во втором модуле"></span></button>
+      <button class="nav-tab side-item" data-tab="account"><span class="side-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="side-text"><span class="side-label" data-i18n="tab_account">Аккаунт и безопасность</span><span class="side-sub" data-i18n="nav_sub_account">Пароль, 2FA, сейф ключей</span></span><span class="side-new" title="новое в этой версии"></span></button>
     {% if user.role in ('owner', 'admin') %}
-      <button class="nav-tab side-item" data-tab="admin"><span class="side-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span><span class="side-text"><span class="side-label" data-i18n="tab_admin">Админ-панель</span><span class="side-sub" data-i18n="nav_sub_admin">Студенты и ведомость</span></span><span class="side-new" title="новое во втором модуле"></span></button>
+      <button class="nav-tab side-item" data-tab="admin"><span class="side-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span><span class="side-text"><span class="side-label" data-i18n="tab_admin">Админ-панель</span><span class="side-sub" data-i18n="nav_sub_admin">Студенты и ведомость</span></span><span class="side-new" title="новое в этой версии"></span></button>
     {% endif %}
     </div>
   </nav>
   <div class="side-foot">
     <div class="side-progress-label"><span data-i18n="nav_progress">Изучено разделов</span> <b id="navProgress">0/16</b></div>
     <div class="side-progress"><div id="navProgressBar"></div></div>
-    <div class="side-legend"><i></i><span data-i18n="nav_legend">новое во втором модуле</span></div>
+    <div class="side-legend"><i></i><span data-i18n="nav_legend">новое в этой версии</span></div>
   </div>
 </aside>
 <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
@@ -114,6 +117,19 @@
       <input id="heroInput" class="hash-lab-input" value="CLOUD SYSTEM" autocomplete="off" spellcheck="false">
       <div class="hash-grid" id="heroGrid"></div>
       <div class="hash-lab-meta"><span>SHA-256</span><span id="heroDiff" data-i18n="home_diff_idle">Измените текст и смотрите, сколько бит поменяется</span></div>
+    </div>
+  </section>
+
+  <section class="whats-new" aria-labelledby="wnTitle">
+    <div class="wn-head"><h2 id="wnTitle" data-i18n="wn_title">Что нового в этой версии</h2><span class="wn-ver">v3.1</span></div>
+    <div class="wn-grid">
+      <button class="wn-item" onclick="switchTab('registry')"><span class="wn-ico">▦</span><b data-i18n="wn_reg">Реестр документов с QR</b><span data-i18n="wn_reg_sub">Сервер подписывает документ Ed25519, любой проверяет его по QR с телефона</span></button>
+      <button class="wn-item" onclick="switchTab('ecdh')"><span class="wn-ico">⇄</span><b data-i18n="wn_dh">Обмен ключами Диффи–Хеллмана</b><span data-i18n="wn_dh_sub">Общий секрет по открытому каналу: от p = 23 до X25519</span></button>
+      <button class="wn-item" onclick="switchTab('account')"><span class="wn-ico">⚠</span><b data-i18n="wn_pw">Проверка пароля на утечку</b><span data-i18n="wn_pw_sub">k-анонимность: в сеть уходят 5 символов хэша, а не пароль</span></button>
+      {% if user.role in ('owner', 'admin') %}
+      <button class="wn-item" id="wnChain" onclick="switchTab('admin')"><span class="wn-ico">⛓</span><b data-i18n="wn_chain">Неизменяемый журнал</b><span data-i18n="wn_chain_sub">Хэш-цепочка: подделку любой записи видно сразу</span></button>
+      {% endif %}
+      <button class="wn-item" onclick="switchTab('account')"><span class="wn-ico">☁</span><b data-i18n="wn_host">Сайт в интернете</b><span data-i18n="wn_host_sub">PostgreSQL, роли владелец/администратор, коды сброса на почту, HTTPS</span></button>
     </div>
   </section>
 
@@ -1035,6 +1051,97 @@ openssl pkeyutl -verify -pubin -inkey public.pem -rawin -in document.txt -sigfil
   </div>
 </div>
 
+<!-- ─────────────── НОВОЕ: РЕЕСТР ДОКУМЕНТОВ С QR ─────────────── -->
+<div class="tab-panel" id="tab-registry">
+  <div class="section-header">
+    <h2 data-i18n="reg_title">Реестр подписанных документов</h2>
+    <p data-i18n="reg_intro">Сервер подписывает отпечаток вашего документа своим ключом Ed25519 и выдаёт сертификат с QR-кодом. Любой человек сканирует QR и за секунду проверяет, что документ настоящий и не изменён — без входа на сайт.</p>
+  </div>
+
+  <div class="reg-layout">
+    <div class="card">
+      <div class="card-title"><span class="icon">📄</span> <span data-i18n="reg_new">Зарегистрировать документ</span></div>
+      <div class="form-group">
+        <label class="form-label" for="regTitle" data-i18n="reg_doc_title">Название документа</label>
+        <input id="regTitle" class="form-input" maxlength="120" value="Справка о прохождении курса «Криптография»">
+      </div>
+      <div class="form-group">
+        <label class="form-label" data-i18n="reg_file">Файл документа</label>
+        <div class="file-drop" style="padding:1rem">
+          <input type="file" id="regFile">
+          <div class="file-drop-text" data-i18n="reg_file_hint">Перетащите файл или нажмите. Файл не отправляется на сервер — браузер сам считает его SHA-256.</div>
+          <div class="file-selected-name"></div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="regText" data-i18n="reg_or_text">…или текст документа</label>
+        <textarea id="regText" class="form-textarea" rows="3">Әділет Ерланұлы, группа InfAI-24-1, успешно завершил курс «Криптография».</textarea>
+      </div>
+      <div class="reg-hash"><span>SHA-256</span><code id="regHash">—</code></div>
+      <button class="btn btn-primary" id="regSignBtn" onclick="regSign(this)" data-i18n="reg_sign_btn">Подписать и выдать сертификат</button>
+    </div>
+
+    <div class="card reg-cert-card" id="regCertCard" hidden>
+      <div class="reg-cert" id="regCert"></div>
+      <div class="reg-cert-actions">
+        <a class="btn btn-primary" id="regOpenLink" target="_blank" rel="noopener" data-i18n="reg_open">Открыть страницу проверки</a>
+        <button class="btn btn-secondary" onclick="regPrint()" data-i18n="reg_print">Распечатать сертификат</button>
+      </div>
+      <p class="text-muted reg-localhost" id="regLocalNote" hidden data-i18n="reg_local_note">Сайт открыт по адресу 127.0.0.1 — телефон по такому QR не откроется. На хостинге QR работает с любого телефона.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🗂️</span> <span data-i18n="reg_mine">Мои документы в реестре</span></div>
+    <p class="text-muted" style="font-size:0.85rem;margin-bottom:0.75rem"><span data-i18n="reg_server_key">Открытый ключ сервера, отпечаток:</span> <code id="regFingerprint">…</code></p>
+    <div id="regList" class="reg-list"></div>
+  </div>
+</div>
+
+<!-- ─────────────── НОВОЕ: ОБМЕН КЛЮЧАМИ (ДИФФИ–ХЕЛЛМАН) ─────────────── -->
+<div class="tab-panel" id="tab-ecdh">
+  <div class="section-header">
+    <h2 data-i18n="dh_title">Обмен ключами Диффи–Хеллмана</h2>
+    <p data-i18n="dh_intro">Как двум людям договориться о секретном ключе, если их переписку читают все? Каждый держит свой секрет при себе, а пересылает только открытую часть. Из этих частей оба получают одно и то же число — а перехватчик нет.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🎨</span> <span data-i18n="dh_toy">Шаг 1. На маленьких числах (p = 23, g = 5)</span></div>
+    <div class="dh-board">
+      <div class="dh-party dh-alice">
+        <div class="dh-name">Алиса</div>
+        <label class="form-label" for="dhA"><span data-i18n="dh_secret">Секрет</span> a = <b id="dhAv">6</b></label>
+        <input type="range" id="dhA" min="2" max="21" value="6">
+        <div class="dh-math" id="dhAmath"></div>
+      </div>
+      <div class="dh-wire">
+        <div class="dh-wire-title" data-i18n="dh_wire">Открытый канал — видит Ева</div>
+        <div class="dh-packet" id="dhPA"></div>
+        <div class="dh-packet" id="dhPB"></div>
+        <div class="dh-eve" id="dhEve"></div>
+      </div>
+      <div class="dh-party dh-bob">
+        <div class="dh-name">Боб</div>
+        <label class="form-label" for="dhB"><span data-i18n="dh_secret">Секрет</span> b = <b id="dhBv">15</b></label>
+        <input type="range" id="dhB" min="2" max="21" value="15">
+        <div class="dh-math" id="dhBmath"></div>
+      </div>
+    </div>
+    <div class="dh-result" id="dhResult"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🔐</span> <span data-i18n="dh_real">Шаг 2. По-настоящему: X25519 + AES-256-GCM</span></div>
+    <p class="text-muted" style="font-size:0.88rem;margin-bottom:0.75rem" data-i18n="dh_real_sub">Тот же принцип, но вместо чисел до 23 — точки на эллиптической кривой Curve25519 (ключи по 256 бит). Так договариваются о ключе HTTPS, WhatsApp и Signal.</p>
+    <div class="form-group">
+      <label class="form-label" for="dhMsg" data-i18n="dh_msg">Сообщение, которое Алиса зашифрует общим ключом</label>
+      <input id="dhMsg" class="form-input" value="Встречаемся в 15:00 у библиотеки">
+    </div>
+    <button class="btn btn-primary" onclick="dhReal(this)" data-i18n="dh_run">Сгенерировать ключи и обменяться</button>
+    <div id="dhRealOut" class="dh-real-out"></div>
+  </div>
+</div>
+
 <!-- ─────────────── TAB: CRYPTANALYSIS ─────────────── -->
 <div class="tab-panel" id="tab-cryptanalysis">
   <div class="section-header">
@@ -1235,6 +1342,16 @@ openssl pkeyutl -verify -pubin -inkey public.pem -rawin -in document.txt -sigfil
     <p data-i18n="acc_sub">Вся криптография этой вкладки работает на вашем аккаунте по-настоящему: scrypt, TOTP, конвертное шифрование, хэши токенов.</p>
   </div>
 
+  <div class="card card-feature">
+    <div class="card-title"><span class="icon">🕵️</span> <span data-i18n="pw_leak_title">Не утёк ли ваш пароль?</span></div>
+    <p class="text-muted" style="font-size:0.88rem;margin-bottom:0.75rem" data-i18n="pw_leak_sub">Проверка по базе Have I Been Pwned (более 900 млн утёкших паролей). Пароль не покидает ваш браузер: считается его SHA-1, и в сеть уходят только первые 5 символов отпечатка (k-анонимность).</p>
+    <div class="vault-select-row">
+      <input id="pwLeakInput" class="form-input" style="flex:1" type="password" autocomplete="off" placeholder="Введите любой пароль" data-i18n="pw_leak_ph">
+      <button class="btn btn-primary" onclick="pwLeakCheck(this)" data-i18n="pw_leak_btn">Проверить</button>
+    </div>
+    <div id="pwLeakOut" class="pw-leak-out"></div>
+  </div>
+
   <div class="card" id="claimOwnerCard" style="display:none">
     <div class="card-title"><span data-i18n="claim_title">Стать владельцем сайта</span></div>
     <p class="text-muted" style="font-size:0.86rem;margin-bottom:0.75rem" data-i18n="claim_sub">Введите код владельца из настроек хостинга (переменная OWNER_SETUP_CODE). Код срабатывает один раз — пока у сайта нет владельца.</p>
@@ -1376,6 +1493,18 @@ DEK ──Fernet──► ваши приватные ключи (в базе т
     <p data-i18n="admin_sub">Студенты, их активность в лаборатории и события безопасности. Пароли не видны никому — только хэши scrypt.</p>
   </div>
   <div class="stats-grid" id="adminTotals"></div>
+  <div class="card card-feature">
+    <div class="card-title"><span class="icon">⛓️</span> <span data-i18n="chain_title">Неизменяемый журнал (хэш-цепочка)</span></div>
+    <p class="text-muted" style="font-size:0.88rem;margin-bottom:0.75rem" data-i18n="chain_sub">Каждая запись журнала безопасности хранит отпечаток предыдущей: HMAC-SHA256 с ключом сервера. Изменить или удалить запись незаметно нельзя — «порвётся» вся цепочка после неё. Тот же принцип лежит в основе блокчейна.</p>
+    <div class="chain-status" id="chainStatus"></div>
+    <div class="chain-track" id="chainTrack"></div>
+    <div class="chain-actions">
+      <button class="btn btn-secondary" onclick="chainLoad(this)" data-i18n="chain_verify">Проверить всю цепочку</button>
+      <button class="btn btn-secondary" onclick="chainAttack('edit', this)" data-i18n="chain_attack_edit">Симуляция: изменить запись</button>
+      <button class="btn btn-secondary" onclick="chainAttack('delete', this)" data-i18n="chain_attack_del">Симуляция: удалить запись</button>
+    </div>
+    <p class="text-muted" style="font-size:0.8rem;margin-top:0.6rem" data-i18n="chain_sim_note">Симуляция ничего не меняет в базе: сервер пересчитывает цепочку так, будто запись подделана.</p>
+  </div>
   <div class="card">
     <div class="card-title"><span data-i18n="adm_admins_title">Администраторы</span></div>
     <p class="text-muted" style="font-size:0.86rem;margin-bottom:0.75rem" data-i18n="adm_admins_sub">Админ-панель видят только владелец сайта и назначенные им администраторы. Выдавать и снимать права может только владелец.</p>
@@ -1428,10 +1557,10 @@ DEK ──Fernet──► ваши приватные ключи (в базе т
     </div>
     <div>
       <h4 data-i18n="footer_tech">Технологии</h4>
-      <p>Python · FastAPI · SQLite</p>
+      <p>Python · FastAPI · SQLite / PostgreSQL</p>
       <p>cryptography · hashlib · hmac</p>
       <p>Web Crypto API · AES-GCM</p>
-      <p data-i18n="footer_tests">69 автоматических тестов</p>
+      <p data-i18n="footer_tests">82 автоматических теста</p>
     </div>
   </div>
   <div class="footer-bottom">
@@ -1461,6 +1590,7 @@ DEK ──Fernet──► ваши приватные ключи (в базе т
 <script src="/static/app.js?v={{ version }}"></script>
 <script src="/static/account.js?v={{ version }}"></script>
 <script src="/static/features.js?v={{ version }}"></script>
+<script src="/static/module3.js?v={{ version }}"></script>
 <script src="/static/explain.js?v={{ version }}"></script>
 </body>
 </html>

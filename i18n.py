@@ -383,3 +383,9 @@ from i18n_features import FEATURE_TRANSLATIONS as _FEAT
 
 for _lang, _strings in _FEAT.items():
     TRANSLATIONS.setdefault(_lang, {}).update(_strings)
+
+# ── Переводы нововведений (реестр, Диффи–Хеллман, утечка пароля, хэш-цепочка) ──
+from i18n_module3 import MODULE3_TRANSLATIONS as _M3
+
+for _lang, _strings in _M3.items():
+    TRANSLATIONS.setdefault(_lang, {}).update(_strings)

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Проверка документа — CryptoLab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%9C%85%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="/static/style.css?v={{ version }}">
+  <link rel="stylesheet" href="/static/auth.css?v={{ version }}">
+  <link rel="stylesheet" href="/static/official.css?v={{ version }}">
+  <link rel="stylesheet" href="/static/module3.css?v={{ version }}">
+  <script>
+    try { document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')); } catch (e) {}
+  </script>
+</head>
+<body class="auth-body">
+<div class="auth-topbar">
+  <a class="auth-brand" href="/"><span class="header-icon"><svg class="emblem" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="var(--brand)"/><path d="M20 7.5 30 11v8.2c0 6.4-4.3 11.2-10 13.3-5.7-2.1-10-6.9-10-13.3V11z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="20" cy="18" r="3.2" fill="#fff"/><path d="M18.8 20.5h2.4l.8 6h-4z" fill="#fff"/></svg></span><span>CryptoLab · Реестр документов</span></a>
+</div>
+<main class="vp-shell">
+  <section class="vp-card" id="vpCard">
+    <div class="vp-verdict" id="vpVerdict"><span class="vp-mark">…</span><div><h1>Проверяем документ…</h1><p>Запрашиваем реестр и проверяем подпись Ed25519</p></div></div>
+    <div id="vpBody" hidden>
+      <dl class="reg-dl vp-dl" id="vpDl"></dl>
+
+      <div class="vp-file">
+        <h2>Проверить сам файл</h2>
+        <p>Перетащите файл, который вам прислали. Браузер посчитает его SHA-256 и сравнит с подписанным отпечатком. Файл никуда не отправляется.</p>
+        <label class="vp-drop" id="vpDrop"><input type="file" id="vpFile"><span id="vpDropText">Выберите или перетащите файл</span></label>
+        <details class="vp-textcheck"><summary>Документ — это текст? Вставьте его</summary>
+          <textarea id="vpText" class="form-textarea" rows="3" placeholder="Текст документа"></textarea>
+        </details>
+        <div class="vp-match" id="vpMatch" hidden></div>
+      </div>
+
+      <div class="vp-qr-print" id="vpQr"></div>
+
+      <details class="simple-explain vp-how">
+        <summary>Как работает эта проверка</summary>
+        <ol>
+          <li>При регистрации браузер владельца посчитал SHA-256 документа. Сам документ на сервер не отправлялся.</li>
+          <li>Сервер собрал запись (номер, название, отпечаток, подписант, время) и подписал её своим приватным ключом Ed25519.</li>
+          <li>Сейчас сервер заново проверил подпись открытым ключом. Если кто-то изменит запись в базе, подпись перестанет сходиться.</li>
+          <li>Отпечаток вашего файла сравнивается с подписанным. Изменение даже одного символа даёт другой SHA-256.</li>
+        </ol>
+        <p>Проверить подпись можно и без этого сайта — по открытому ключу ниже, например в Python:</p>
+        <pre class="code-block vp-code" id="vpCode"></pre>
+      </details>
+      <div class="vp-actions">
+        <button class="btn btn-secondary" onclick="window.print()">Распечатать</button>
+        <button class="btn btn-secondary" id="vpCopy">Скопировать ссылку</button>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="/static/registry-page.js?v={{ version }}"></script>
+</body>
+</html>

@@ -103,10 +103,44 @@ function humanTime(sec) {
   return tr('t_instant', 'мгновенно');
 }
 
+// Проверка по базе утечек Have I Been Pwned: в сеть уходят только 5 символов SHA-1 (k-анонимность)
+async function leakCount(password) {
+  if (!window.crypto || !crypto.subtle) return null;
+  const buf = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(password));
+  const h = [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+  const r = await fetch('https://api.pwnedpasswords.com/range/' + h.slice(0, 5), { headers: { 'Add-Padding': 'true' } });
+  if (!r.ok) return null;
+  const line = (await r.text()).split('\n').find(l => l.startsWith(h.slice(5)));
+  return line ? +line.split(':')[1] : 0;
+}
+
+function attachLeakHint(input, meter) {
+  let hint = document.createElement('div');
+  hint.className = 'pw-hint';
+  meter.after(hint);
+  let t = null;
+  const run = () => {
+    clearTimeout(t);
+    if (input.value.length < 4) { hint.textContent = ''; return; }
+    t = setTimeout(async () => {
+      try {
+        const n = await leakCount(input.value);
+        if (n === null) { hint.textContent = ''; return; }
+        hint.className = 'pw-hint ' + (n ? 'bad' : 'good');
+        hint.textContent = n
+          ? tr('pw_leak_reg_bad', 'Этот пароль есть в базах утечек ({n} раз). Придумайте другой.').replace('{n}', n.toLocaleString('ru-RU'))
+          : tr('pw_leak_reg_good', 'В известных утечках не найден (проверено по 5 символам SHA-1)');
+      } catch (e) { hint.textContent = ''; }
+    }, 700);
+  };
+  input.addEventListener('input', run);
+}
+
 function attachMeter(inputId, meterId) {
   const input = document.getElementById(inputId);
   const meter = document.getElementById(meterId);
   if (!input || !meter) return;
+  attachLeakHint(input, meter);
   let timer = null;
   input.addEventListener('input', () => {
     clearTimeout(timer);

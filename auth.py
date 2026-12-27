@@ -26,6 +26,7 @@ from pydantic import BaseModel
 
 import config
 import database as db
+import ledger
 import mailer
 import security as sec
 
@@ -113,11 +114,19 @@ def rate_limit(request: Request, bucket: str, limit: int, window: int) -> None:
         q.append(t)
 
 
+def chain_key() -> bytes:
+    """Ключ HMAC для хэш-цепочки журнала (выводится из ключа сервера)."""
+    return hashlib.sha256(b"audit-chain|" + server_key()).digest()
+
+
 def log_event(user_id: Optional[int], event: str, request: Optional[Request] = None, detail: str = "") -> None:
+    ip = client_ip(request) if request else None
     db.execute(
         "INSERT INTO security_events(user_id, ts, event, ip, detail) VALUES (?,?,?,?,?)",
-        (user_id, db.now(), event, client_ip(request) if request else None, detail[:300]),
+        (user_id, db.now(), event, ip, detail[:300]),
     )
+    # Та же запись — в неизменяемый журнал (хэш-цепочку)
+    ledger.append(chain_key(), f"user:{user_id}" if user_id else "system", event, ip, detail[:300])
 
 
 def log_activity(user: Optional[Dict[str, Any]], operation: str, detail: str = "", status: str = "OK") -> None:

@@ -187,9 +187,35 @@ CREATE TABLE IF NOT EXISTS notes (                     -- самоуничтож
     reader_ip     TEXT
 );
 
+CREATE TABLE IF NOT EXISTS registry_docs (              -- реестр документов, подписанных ключом сервера
+    id            TEXT PRIMARY KEY,                    -- короткий номер для QR-ссылки /v/<id>
+    user_id       INTEGER REFERENCES users(id) ON DELETE SET NULL,
+    title         TEXT NOT NULL,
+    file_name     TEXT,
+    sha256        TEXT NOT NULL,                       -- отпечаток файла (сам файл на сервер не отправляется)
+    signer        TEXT NOT NULL,
+    issued_at     REAL NOT NULL,
+    payload       TEXT NOT NULL,                       -- канонический JSON, который подписан
+    signature     TEXT NOT NULL,                       -- Ed25519, base64
+    revoked_at    REAL,
+    revoke_reason TEXT
+);
+
+CREATE TABLE IF NOT EXISTS audit_chain (                -- журнал безопасности в виде хэш-цепочки
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    ts         TEXT NOT NULL,                          -- время строкой: хэш считается от точного текста
+    actor      TEXT,
+    event      TEXT NOT NULL,
+    ip         TEXT,
+    detail     TEXT,
+    prev_hash  TEXT NOT NULL,
+    hash       TEXT NOT NULL
+);
+
 CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id);
 CREATE INDEX IF NOT EXISTS idx_events_user ON security_events(user_id, ts);
 CREATE INDEX IF NOT EXISTS idx_activity_user ON activity(user_id, ts);
+CREATE INDEX IF NOT EXISTS idx_registry_user ON registry_docs(user_id, issued_at);
 """
 
 # Регистронезависимый логин: «Adilet» и «adilet» — один пользователь (работает в обеих СУБД)
